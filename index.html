@@ -6,6 +6,20 @@
 <meta name="theme-color" content="#f4f2ea">
 <meta name="description" content="消费升级基金。把日常省下的小钱，留给真正想要的生活。离线可用的个人储蓄记录工具。">
 <title>SAVINGS. — 消费升级基金</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script id="install-settings">
+if (/^https?:$/.test(location.protocol)) {
+  const start = new URL('.', location.href).href;
+  const manifest = document.createElement('link');
+  manifest.rel = 'manifest';
+  manifest.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify({
+    name: 'SAVINGS. — 消费升级基金', short_name: 'SAVINGS.', lang: 'zh-CN',
+    start_url: start, scope: start, display: 'standalone',
+    background_color: '#f4f2ea', theme_color: '#f4f2ea'
+  }));
+  document.head.append(manifest);
+}
+</script>
 <script id="theme-init">
 (()=>{let choice='system',pureBlack=false;try{choice=localStorage.getItem('savings.theme.v1')||'system';pureBlack=localStorage.getItem('savings.pure-black.v1')==='true'}catch{}const dark=choice==='dark'||(choice==='system'&&window.matchMedia?.('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.dataset.pureBlack=String(pureBlack);document.documentElement.style.colorScheme=dark?'dark':'light'})();
 </script>
@@ -383,6 +397,126 @@
 .amount-recents .limit-notice { margin: 0 0 12px; }
 @media (max-width: 700px) { .amount-limit-notice { margin-inline: 24px; } }
 
+/* Home mode uses the same color system and leaves the full layout in place. */
+.home-mode-link {
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  min-height: 44px; padding-inline: 10px; white-space: nowrap;
+  color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius);
+  font-size: 11px; font-weight: 550; text-decoration: none;
+}
+.home-mode-link .icon { width: 16px; height: 16px; }
+.home-mode-link:hover { background: var(--white); }
+body[data-view=home] .shell { display: block; }
+body[data-view=home] .sidebar,
+body[data-view=home] .topbar,
+body[data-view=home] .footer { display: none; }
+body[data-view=home] .main { padding: 0; }
+body[data-view=home] .warning-banner { max-width: 36rem; margin: 12px auto 0; }
+.home-screen {
+  --home-gutter: clamp(20px, 6vw, 38px);
+  --home-rule: #93978c;
+  display: flex; flex-direction: column;
+  max-width: 38rem; width: 100%; min-height: 100svh;
+  margin-inline: auto;
+  padding: max(18px, env(safe-area-inset-top)) max(var(--home-gutter), env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(var(--home-gutter), env(safe-area-inset-left));
+}
+[data-theme=dark] .home-screen { --home-rule: #606060; }
+.home-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 60px; border-bottom: 1px solid var(--line);
+}
+.home-wordmark { min-width: 0; line-height: 1; }
+.home-wordmark .brand-dot { flex: 0 0 10px; }
+.home-full-link, .home-display-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; color: var(--ink); text-decoration: none; font-size: 12px; font-weight: 600;
+}
+.home-full-link { white-space: nowrap; }
+.home-full-link .icon, .home-display-link .icon { width: 15px; height: 15px; }
+.home-full-link:hover, .home-display-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.home-core { padding-block: clamp(27px, 7svh, 92px) clamp(24px, 5svh, 48px); min-width: 0; }
+.home-metric { font-size: 15px; font-weight: 650; line-height: 1.4; }
+.home-metric small {
+  display: block; margin-bottom: 8px; color: var(--muted);
+  font-size: 9px; font-weight: 600; letter-spacing: .15em;
+}
+.home-screen .balance.home-amount {
+  margin: 5px 0 12px; font-size: clamp(49px, 18vw, 112px);
+  letter-spacing: -.065em; line-height: 1.12; font-weight: 650;
+}
+.home-screen .balance.home-amount.long-balance { font-size: clamp(31px, 9.6vw, 67px); }
+.home-screen .balance.home-amount.extra-long { font-size: clamp(22px, 7.5vw, 49px); }
+.home-screen .home-amount .currency {
+  margin: 0 6px 0 0; vertical-align: baseline;
+  font-size: .43em; letter-spacing: -.03em; font-weight: 500;
+}
+.home-screen .home-amount .decimals { color: var(--muted); font-size: .48em; font-weight: 500; }
+.home-tagline { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.home-screen .savings-limit { margin: 0; padding-top: 17px; border-top: 1px solid var(--line); gap: 12px; }
+.home-screen .savings-limit-summary > * { display: grid; gap: 5px; min-width: 0; font-size: 11px; }
+.home-screen .savings-limit-summary > :last-child:not(:first-child) { text-align: right; }
+.home-screen .savings-limit-summary strong { font-size: clamp(15px, 4.4vw, 21px); overflow-wrap: anywhere; }
+.home-screen .savings-limit-summary a { min-height: 44px; }
+.home-screen .savings-limit-track { height: 5px; }
+.home-screen .savings-limit-status > span { font-size: 11px; }
+.home-dock { margin-top: auto; padding-top: 28px; }
+.home-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.home-actions .home-action {
+  min-height: 72px; border: 1px solid var(--home-rule);
+  justify-content: flex-start; gap: 13px; padding: 13px clamp(14px, 4vw, 22px);
+  background: transparent; color: var(--ink); font-size: 18px; font-weight: 600;
+}
+.home-actions .home-deposit { background: var(--blue); border-color: var(--blue); color: #fffef9; }
+[data-theme=dark] .home-actions .home-deposit { background: #e1e1e1; border-color: #e1e1e1; color: #171717; }
+.home-actions .home-action .icon { width: 21px; height: 21px; }
+.home-action:active { opacity: .78; }
+.home-display-link { color: var(--muted); margin-top: 4px; padding-inline: 2px; font-size: 11px; }
+body[data-view=home] .toast { bottom: calc(139px + env(safe-area-inset-bottom)); pointer-events: none; }
+body[data-view=home] .toast.show #undo-btn { pointer-events: auto; }
+.display-setting-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 26px; }
+.display-setting-grid .display-field label { margin: 0 0 7px; }
+.display-field { min-width: 0; }
+.display-field select { min-width: 0; font-size: 13px; }
+.display-options {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 16px;
+  padding-top: 12px; margin: 15px 0 0; border: 0; border-top: 1px solid var(--line);
+}
+.settings-card .display-checkbox {
+  display: flex; align-items: center; gap: 8px;
+  min-height: 44px; margin: 0; font-size: 12px; cursor: pointer;
+}
+.display-checkbox input { margin: 0; flex: 0 0 18px; width: 18px; min-height: 18px; }
+.display-settings > p { margin-bottom: 16px; }
+.display-options legend { padding: 0 8px 0 0; }
+.prefs-savings-field { scroll-margin-top: 20px; }
+[data-theme=dark] .balance.extra-long, .balance.extra-long { font-size: clamp(24px, 4.7vw, 47px); }
+@media(max-width: 580px) {
+  .topbar:has(.home-mode-link:not([hidden])) .local-pill { display: none; }
+  .display-options { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 10px; }
+  .display-setting-grid { gap: 12px; }
+}
+@media(max-width: 370px) {
+  .display-setting-grid { grid-template-columns: 1fr; }
+}
+@media(max-height: 650px) {
+  .home-core { padding-block: 25px 20px; }
+  .home-dock { padding-top: 19px; }
+}
+@media(orientation: landscape) and (max-height: 500px) {
+  .home-screen { max-width: 52rem; padding-top: max(7px,env(safe-area-inset-top)); }
+  .home-header { min-height: 45px; }
+  .home-funds { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: 20px; align-items: center; }
+  .home-core { padding-block: 12px; }
+  .home-screen .balance.home-amount { font-size: clamp(40px, 7.6vw, 65px); }
+  .home-screen .balance.home-amount.long-balance { font-size: clamp(28px, 4.7vw, 49px); }
+  .home-screen .balance.home-amount.extra-long { font-size: clamp(22px, 3.6vw, 37px); }
+  .home-screen .savings-limit { padding-top: 0; padding-left: 15px; border-top: 0; border-left: 1px solid var(--line); }
+  .home-dock { padding-top: 12px; }
+  .home-actions .home-action { min-height: 56px; }
+  body[data-view=home] .toast { bottom: calc(120px + env(safe-area-inset-bottom)); }
+}
+
 </style>
 </head>
 <body>
@@ -393,7 +527,7 @@
 <div class="sidebar-foot"><div class="side-art" aria-hidden="true"><i class="circle"></i><i class="square"></i><i class="stripe"></i></div><p class="sidebar-quote">A little less today.<br>A little more tomorrow.</p><div class="local-status" id="side-status"><i class="status-dot"></i><span>数据保存在此设备</span></div></div>
 </aside>
 <main class="main">
-<header class="topbar"><a class="brand mobile-brand" href="#dashboard">SAVINGS<span class="brand-dot"></span></a><span class="topbar-date" id="today-label"></span><div class="topbar-right"><span class="local-pill" id="top-status"><i class="status-dot"></i>LOCAL FIRST · 本地模式</span><button class="theme-toggle" id="theme-toggle" data-action="toggle-theme" aria-label="切换为黑白深色模式" title="切换为黑白深色模式"></button><button class="round-btn" data-action="route" data-route="settings" aria-label="数据与设置" id="settings-icon"></button></div></header>
+<header class="topbar"><a class="brand mobile-brand" href="#dashboard">SAVINGS<span class="brand-dot"></span></a><span class="topbar-date" id="today-label"></span><div class="topbar-right"><span class="local-pill" id="top-status"><i class="status-dot"></i>LOCAL FIRST · 本地模式</span><a class="home-mode-link" id="home-mode-link" href="#home" aria-label="主屏幕模式" title="主屏幕模式" hidden></a><button class="theme-toggle" id="theme-toggle" data-action="toggle-theme" aria-label="切换为黑白深色模式" title="切换为黑白深色模式"></button><button class="round-btn" data-action="route" data-route="settings" aria-label="数据与设置" id="settings-icon"></button></div></header>
 <div id="storage-warning" role="alert" hidden class="warning-banner"></div>
 <div id="view"></div>
 <footer class="footer"><span><span class="red-dot">●</span> SMALL CHOICES. BIG POSSIBILITIES.</span><span>消费升级基金 © 2026<br>MADE FOR YOUR NEXT CHAPTER.</span></footer>
@@ -668,6 +802,7 @@ function icon(name) {
   return svg(shape);
 }
 
+ICONS.minus='<path d="M5 12h14"/>';
 ICONS.moon='<path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/>';
 ICONS.sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>';
 ICONS.monitor='<rect x="3" y="4" width="18" height="13" rx="1"/><path d="M8 21h8m-4-4v4"/>';
@@ -731,36 +866,36 @@ const orderedQuick=()=>active('quick').sort((a,b)=>a.order-b.order||a.id.localeC
 const records=()=>active('transactions').sort((a,b)=>new Date(b.date)-new Date(a.date)||b.id.localeCompare(a.id));
 const purchased=g=>active('transactions').some(t=>t.type==='purchase'&&t.goalId===g.id);
 const balance=()=>active('transactions').reduce((s,t)=>s+t.amount,0);
-// The limit applies to balance increases. Imported, synced and restored
-// history may leave the balance above it and is still recorded in full.
 function balanceLimitNotice(amount, previousAmount = 0) {
   const limit = pref().savingsLimit;
-  const increase = amount - previousAmount;
-  if (limit == null || increase <= 0) return '';
-  const room = limit - balance();
-  if (increase <= room) return '';
-  return room > 0
-    ? `超过储蓄上限。目前最多可再增加 ${money(room)}。`
-    : '已达储蓄上限。请先记录支出，或到设置调整上限。';
+  const change = amount - previousAmount;
+  if (limit == null || change <= 0) return '';
+  const excess = balance() + change - limit;
+  return excess > 0 ? `保存后余额将超出上限 ${money(excess)}。` : '';
 }
-function savingsLimitView(limit, currentBalance) {
-  const remaining = limit - currentBalance;
-  const used = Math.max(0, Math.min(currentBalance, limit));
-  const status = remaining > 0 ? '还可存 ' + money(remaining)
+function savingsLimitView(limit, currentBalance, options = {}) {
+  const {showBalance = true, showLimit = true, showProgress = true, balanceLabel = '可用余额'} = options;
+  const configured = limit != null;
+  const meter = configured && showProgress;
+  const remaining = configured ? limit - currentBalance : 0;
+  const used = configured ? Math.max(0, Math.min(currentBalance, limit)) : 0;
+  const status = currentBalance < 0 ? '余额为负' : remaining > 0 ? '距上限 ' + money(remaining)
     : remaining < 0 ? '已超出 ' + money(-remaining) : '已达上限';
+  const showStatus = configured && (showLimit || showProgress);
+  if (!showBalance && !showLimit && !showStatus) return '';
   return `<div class="savings-limit">
-    <div class="savings-limit-summary">
-      <span>可用余额 <strong class="num">${money(currentBalance)}</strong></span>
-      <a href="#settings" title="在偏好设置调整储蓄上限">上限 <strong class="num">${money(limit)}</strong></a>
-    </div>
-    <div class="savings-limit-status">
-      <div class="savings-limit-track" role="meter" aria-label="可用余额占储蓄上限"
+    ${showBalance || showLimit ? `<div class="savings-limit-summary">
+      ${showBalance ? `<span>${balanceLabel} <strong class="num">${money(currentBalance)}</strong></span>` : ''}
+      ${showLimit ? `<a href="#settings-limit" title="设置余额上限">余额上限 <strong class="num">${configured ? money(limit) : '未设置'}</strong></a>` : ''}
+    </div>` : ''}
+    ${showStatus ? `<div class="savings-limit-status">
+      ${meter ? `<div class="savings-limit-track" role="meter" aria-label="可用余额占余额上限"
         aria-valuemin="0" aria-valuemax="${limit}" aria-valuenow="${used}"
-        aria-valuetext="可用余额 ${money(currentBalance)}，上限 ${money(limit)}，${status}">
+        aria-valuetext="可用余额 ${money(currentBalance)}，${status}">
         <i style="width:${used / limit * 100}%"></i>
-      </div>
+      </div>` : ''}
       <span class="num">${status}</span>
-    </div>
+    </div>` : ''}
   </div>`;
 }
 const earned=()=>active('transactions').filter(t=>t.type==='save').reduce((s,t)=>s+t.amount,0);
@@ -775,19 +910,153 @@ function put(key,value,message,opts){change([{key,value}],message,opts)}
 function undo(){const items=undoStack.pop();if(!items)return toast('当前没有可撤销的操作。',false);for(const item of items){const idx=data.entities[item.key].findIndex(o=>o.id===item.id);if(idx<0)continue;data.entities[item.key][idx]=stamp(item.value||{...data.entities[item.key][idx],deleted:true})}persist();render();queueSync();toast('已撤销上一次操作。',undoStack.length>0)}
 function toast(message,canUndo=true){clearTimeout(toastTimer);$('#toast .toast-text').textContent=message;$('#undo-btn').hidden=!canUndo||!undoStack.length;$('#toast').classList.add('show');toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),6500)}
 function milestone(message){$('.milestone')?.remove();const el=document.createElement('div');el.className='milestone';el.setAttribute('role','status');el.textContent=message;document.body.append(el);setTimeout(()=>el.remove(),5000)}
-function animateSave(amount){$('.saved-pop')?.remove();const el=document.createElement('div');el.className='saved-pop';el.setAttribute('aria-hidden','true');el.textContent='+'+money(amount)+' SAVED';document.body.append(el);setTimeout(()=>el.remove(),900);$('.balance')?.classList.add('flash')}
-function quickSave(id){const q=find('quick',id);if(!q)return;const amount=amountOf(q);const notice=balanceLimitNotice(amount);if(notice)return toast(notice,false);put('transactions',{id:uid(),type:'save',name:q.name,amount,categoryId:q.categoryId,quickId:q.id,date:new Date().toISOString(),note:''},`已省下 ${money(amount)} · ${q.name}`,{celebrate:amount});animateSave(amount)}
+function animateSave(amount){if(route==='home'){if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)$('.home-amount')?.classList.add('flash');return}$('.saved-pop')?.remove();const el=document.createElement('div');el.className='saved-pop';el.setAttribute('aria-hidden','true');el.textContent='+'+money(amount)+' SAVED';document.body.append(el);setTimeout(()=>el.remove(),900);$('.balance')?.classList.add('flash')}
+function quickSave(id){const q=find('quick',id);if(!q)return;const amount=amountOf(q);put('transactions',{id:uid(),type:'save',name:q.name,amount,categoryId:q.categoryId,quickId:q.id,date:new Date().toISOString(),note:''},`已省下 ${money(amount)} · ${q.name}`,{celebrate:amount});animateSave(amount)}
 /* 03 — View layer. User-controlled content is escaped before insertion. */
 const NAV=[['dashboard','grid','总览','01'],['wishlist','heart','梦想清单','02'],['insights','chart','数据洞察','03'],['activity','clock','储蓄足迹','04'],['settings','settings','数据与设置','05']];
-function render(){const target=location.hash.slice(1);route=NAV.some(n=>n[0]===target)?target:'dashboard';$('#nav').innerHTML=NAV.map(([id,glyph,name,num])=>`<button data-action="route" data-route="${id}" class="${id===route?'active':''}" ${id===route?'aria-current="page"':''}>${icon(glyph)}<span>${name}</span><span class="nindex">${num}</span></button>`).join('');$('#today-label').textContent=new Date().toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric',year:'numeric'}).toUpperCase();$('#settings-icon').innerHTML=icon('settings');$('#view').innerHTML=`<section class="page" aria-label="${NAV.find(n=>n[0]===route)[2]}">${({dashboard:dashboardView,wishlist:wishlistView,insights:insightsView,activity:activityView,settings:settingsView})[route]()}</section>`;updateStorageStatus();renderCloudStatus();renderThemeControl();updateOtpCountdown();if($('#modal').open&&$('#record-form'))updateAmountUI()}
+const DISPLAY_STORE = 'savings.display.v1';
+const DISPLAY_CHOICES = {metric: ['total','balance'], launch: ['auto','home','full']};
+const DISPLAY_TOGGLES = {
+  homeEnabled: '启用主屏幕模式',
+  showBalance: '显示总余额',
+  showLimit: '显示余额上限',
+  showProgress: '显示余额进度条',
+  showTagline: '显示品牌标语'
+};
+function readDisplayPreferences(raw) {
+  let saved;
+  try { saved = JSON.parse(raw); } catch {}
+  const defaults = {metric: 'total', launch: 'auto'};
+  for (const [key, choices] of Object.entries(DISPLAY_CHOICES)) {
+    if (choices.includes(saved?.[key])) defaults[key] = saved[key];
+  }
+  for (const key of Object.keys(DISPLAY_TOGGLES)) {
+    defaults[key] = typeof saved?.[key] === 'boolean' ? saved[key] : true;
+  }
+  return defaults;
+}
+let display;
+try { display = readDisplayPreferences(localStorage.getItem(DISPLAY_STORE)); }
+catch { display = readDisplayPreferences(null); }
+const mobileLaunch = window.matchMedia('(max-width: 767px), (max-height: 540px) and (pointer: coarse)').matches;
+const startupRoute = display.homeEnabled && (display.launch === 'home' || display.launch === 'auto' && mobileLaunch)
+  ? 'home' : 'dashboard';
+const sections = {dashboard: dashboardView, wishlist: wishlistView, insights: insightsView, activity: activityView, settings: settingsView};
+function currentRoute() {
+  const hash = location.hash.slice(1);
+  if (hash === 'home') return display.homeEnabled ? 'home' : 'dashboard';
+  if (hash === 'settings-display' || hash === 'settings-limit') return 'settings';
+  if (hash) return Object.hasOwn(sections, hash) ? hash : 'dashboard';
+  return display.homeEnabled ? startupRoute : 'dashboard';
+}
+function renderHomeLink() {
+  const link = $('#home-mode-link');
+  link.hidden = !display.homeEnabled;
+  if (!link.firstElementChild) link.innerHTML = icon('grid') + '主屏幕';
+}
+function render() {
+  route = currentRoute();
+  document.body.dataset.view = route;
+  renderHomeLink();
+  if (route === 'home') {
+    const focus = document.activeElement?.closest('[data-action="home-entry"]')?.dataset.type;
+    $('#view').innerHTML = homeScreenView();
+    if (focus) $$('.home-action').find(button => button.dataset.type === focus)?.focus({preventScroll:true});
+  } else {
+    $('#nav').innerHTML = NAV.map(([id,glyph,name,num])=>
+      `<button data-action="route" data-route="${id}" class="${id===route?'active':''}" ${id===route?'aria-current="page"':''}>${icon(glyph)}<span>${name}</span><span class="nindex">${num}</span></button>`).join('');
+    $('#today-label').textContent = new Date().toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric',year:'numeric'}).toUpperCase();
+    $('#settings-icon').innerHTML = icon('settings');
+    $('#view').innerHTML = `<section class="page" aria-label="${NAV.find(n=>n[0]===route)[2]}">${sections[route]()}</section>`;
+  }
+  updateStorageStatus();
+  renderCloudStatus();
+  renderThemeControl();
+  updateOtpCountdown();
+  if ($('#modal').open && $('#record-form')) updateAmountUI();
+}
+function mainMetric(total, currentBalance) {
+  return display.metric === 'balance'
+    ? {title: '可用余额', en: 'AVAILABLE BALANCE', amount: currentBalance}
+    : {title: '累计储蓄', en: 'TOTAL SAVED', amount: total};
+}
+function metricAmount({title, amount}, home = false) {
+  const [whole, decimals] = dollars(Math.abs(amount)).split('.');
+  const grouped = Number(whole).toLocaleString('en-CA');
+  const currency = (home ? '' : 'CAD ') + (amount < 0 ? '−' : '') + '$';
+  const width = whole.length > 9 ? 'long-balance extra-long' : whole.length > 6 ? 'long-balance' : '';
+  return `<div class="balance num ${home?'home-amount':''} ${width}" aria-label="${title} ${money(amount)}"><span class="currency">${currency}</span>${grouped}<span class="decimals">.${decimals}</span></div>`;
+}
+function homeScreenView() {
+  const currentBalance = balance();
+  const metric = mainMetric(earned(), currentBalance);
+  const details = savingsLimitView(pref().savingsLimit, currentBalance, {
+    balanceLabel: '总余额',
+    showBalance: display.showBalance && display.metric !== 'balance',
+    showLimit: display.showLimit,
+    showProgress: display.showProgress
+  });
+  return `<section class="home-screen" aria-label="主屏幕模式">
+    <header class="home-header">
+      <div class="brand home-wordmark" aria-label="SAVINGS.">SAVINGS<span class="brand-dot" aria-hidden="true"></span></div>
+      <a class="home-full-link" href="#dashboard">完整模式 ${icon('arrowup')}</a>
+    </header>
+    <div class="home-funds">
+      <div class="home-core">
+        <h1 class="home-metric"><small>${metric.en} / CAD</small>${metric.title}</h1>
+        ${metricAmount(metric,true)}
+        ${display.showTagline ? '<p class="home-tagline">A little less today. A little more tomorrow.</p>' : ''}
+      </div>
+      ${details}
+    </div>
+    <div class="home-dock">
+      <div class="home-actions" aria-label="快速记账">
+        <button type="button" class="btn home-action home-deposit" data-action="home-entry" data-type="save">${icon('plus')}存入</button>
+        <button type="button" class="btn home-action home-spend" data-action="home-entry" data-type="expense">${icon('minus')}支出</button>
+      </div>
+      <a class="home-display-link" href="#settings-display">${icon('settings')}显示设置</a>
+    </div>
+  </section>`;
+}
+function displaySettingsView() {
+  const options = (key, values) => values.map(([value,label]) =>
+    `<option value="${value}" ${display[key]===value?'selected':''}>${label}</option>`).join('');
+  return `<section class="settings-card full display-settings" id="display-settings">
+    <h3>界面显示</h3>
+    <p>显示与启动偏好在此设备自动保存，两种模式共用同一账本。</p>
+    <div class="display-setting-grid">
+      <div class="display-field"><label for="display-metric">核心金额</label>
+        <select id="display-metric" data-display-pref="metric">${options('metric',[['total','累计储蓄'],['balance','可用余额']])}</select>
+      </div>
+      <div class="display-field"><label for="display-launch">默认启动界面</label>
+        <select id="display-launch" data-display-pref="launch" ${display.homeEnabled?'':'disabled'}>${options('launch',[['auto','自动（手机主屏幕，桌面完整）'],['home','主屏幕模式'],['full','完整模式']])}</select>
+      </div>
+    </div>
+    <fieldset class="display-options">
+      <legend class="small muted">主屏幕显示</legend>
+      ${Object.entries(DISPLAY_TOGGLES).map(([key,label])=>`<label class="display-checkbox">
+        <input type="checkbox" data-display-pref="${key}" ${display[key]?'checked':''}>${label}
+      </label>`).join('')}
+    </fieldset>
+  </section>`;
+}
+function setDisplayPreference(input) {
+  const key = input.dataset.displayPref;
+  display[key] = input.type === 'checkbox' ? input.checked : input.value;
+  try { localStorage.setItem(DISPLAY_STORE, JSON.stringify(display)); }
+  catch { toast('显示设置已更新，但浏览器未能保存。',false); }
+  renderHomeLink();
+  const launcher = $('#display-launch');
+  if (launcher) launcher.disabled = !display.homeEnabled;
+}
 function intro(eyebrow,title,right=''){return `<div class="page-intro"><div><div class="eyebrow">${eyebrow}</div><h1 class="page-title">${title}</h1></div>${right}</div>`}
 function sectionTitle(no,title,en,action=''){return `<div class="section-head"><h2 class="section-title"><span class="section-no">${no}</span>${title}<span class="label">${en}</span></h2>${action}</div>`}
 function empty(title,text,glyph='spark'){return `<div class="empty"><span class="empty-glyph">${icon(glyph)}</span><strong>${title}</strong>${text}</div>`}
 function mainGoal(){return find('goals',pref().primaryGoal)||active('goals').find(g=>!purchased(g))}
 function progressMarkup(g){const total=goalCost(g),bal=Math.max(0,balance()),pct=Math.min(100,bal/total*100),done=purchased(g);return `<div class="goal-progress-meta"><span>${done?'已实现的心愿':`<strong class="num">${money(bal)}</strong> <span class="muted">/ ${money(total)}</span>`}</span><strong class="num">${done?'100':pct.toFixed(1)}<span class="small">%</span></strong></div><div class="progress-track" role="progressbar" aria-label="${esc(g.name)}储蓄进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${done?100:pct.toFixed(1)}"><div class="progress-fill" style="width:${done?100:pct}%"></div></div><div class="goal-foot"><span>${done?'每一个小选择，都值得。':'还差 '+money(Math.max(0,total-bal))}</span><span>${done?'PURCHASED':bal>=total?'READY WHEN YOU ARE.':'ONE STEP CLOSER.'}</span></div>`}
 function goalArt(g){if(g?.image)return `<div class="goal-art"><img src="${esc(g.image)}" alt="${esc(g.name)}" loading="lazy"></div>`;return `<div class="goal-art" aria-hidden="true"><svg viewBox="0 0 120 100" fill="none"><circle cx="67" cy="48" r="40" fill="#e5e9fc"/><path d="M22 37h18l7-12h24l7 12h18v49H22Z" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="61" r="19" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="61" r="12" stroke="currentColor"/><path d="M29 44h11m42 0h7M51 29h17" stroke="currentColor" stroke-width="2"/><path d="m99 13 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#e94d35"/></svg></div>`}
-function dashboardView(){const s=stats(),g=mainGoal(),q=orderedQuick(),total=earned(),parts=dollars(total).split('.'),last=records()[0],currentBalance=balance(),limit=pref().savingsLimit;return intro('YOUR EVERYDAY, REIMAGINED.','小小积累，<em>大有所期。</em>',`<p class="intro-note">把今天省下的，<br>留给真正想要的。</p>`)+`
-<div class="hero"><div class="hero-main"><div class="hero-meta"><span class="label">TOTAL SAVED / 累计储蓄</span><span class="tiny-badge">${savings().length} 次小小选择</span></div><div class="balance num ${parts[0].length>6?'long-balance':''}" aria-label="累计储蓄 ${money(total)}"><span class="currency">CAD $</span>${Number(parts[0]).toLocaleString('en-CA')}<span class="decimals">.${parts[1]}</span></div><div class="hero-caption">${total?`每一笔，都是在靠近理想生活。`:'从一杯咖啡开始，让心愿慢慢发生。'} ${limit == null ? `<span class="desktop-only">· 可用余额 ${money(currentBalance)}</span>` : ''}</div>${limit == null ? '' : savingsLimitView(limit, currentBalance)}<div class="hero-stats">${[['TODAY / 今日',s.today],['THIS WEEK / 本周',s.week],['THIS MONTH / 本月',s.month]].map(([label,value])=>`<div class="mini-stat"><span class="label">${label}</span><strong class="num">${money(value)}</strong></div>`).join('')}</div></div><div class="hero-poster"><span class="poster-kicker">THE ART OF WANTING MORE.</span><p class="poster-slogan">Save small.<br><em>Dream big.</em></p><div class="poster-bottom"><span>MAKE ROOM FOR WHAT MATTERS.</span>${icon('arrowup')}</div><div class="poster-shape" aria-hidden="true"></div></div></div>
+function dashboardView(){const s=stats(),g=mainGoal(),q=orderedQuick(),total=earned(),last=records()[0],currentBalance=balance(),limit=pref().savingsLimit,metric=mainMetric(total,currentBalance),balanceFirst=display.metric==='balance';return intro('YOUR EVERYDAY, REIMAGINED.','小小积累，<em>大有所期。</em>',`<p class="intro-note">把今天省下的，<br>留给真正想要的。</p>`)+`
+<div class="hero"><div class="hero-main"><div class="hero-meta"><span class="label">${metric.en} / ${metric.title}</span><span class="tiny-badge">${savings().length} 次小小选择</span></div>${metricAmount(metric)}<div class="hero-caption">${balanceFirst?`已计入支出和余额调整。 · 累计储蓄 ${money(total)}`:total?'每一笔，都是在靠近理想生活。':'从一杯咖啡开始，让心愿慢慢发生。'} ${limit == null && !balanceFirst ? `<span class="desktop-only">· 可用余额 ${money(currentBalance)}</span>` : ''}</div>${limit == null ? '' : savingsLimitView(limit, currentBalance, {showBalance:!balanceFirst})}<div class="hero-stats" role="group" aria-label="各周期储蓄流入">${[['TODAY / 今日',s.today],['THIS WEEK / 本周',s.week],['THIS MONTH / 本月',s.month]].map(([label,value])=>`<div class="mini-stat"><span class="label">${label}</span><strong class="num">${money(value)}</strong></div>`).join('')}</div></div><div class="hero-poster"><span class="poster-kicker">THE ART OF WANTING MORE.</span><p class="poster-slogan">Save small.<br><em>Dream big.</em></p><div class="poster-bottom"><span>MAKE ROOM FOR WHAT MATTERS.</span>${icon('arrowup')}</div><div class="poster-shape" aria-hidden="true"></div></div></div>
 ${sectionTitle('01','省下一笔','QUICK SAVE',`<button class="text-btn" data-action="manage-quick">${icon(manageQuick?'check':'edit')}${manageQuick?'完成管理':'管理项目'}</button>`)}
 <div class="quick-grid">${q.map((item,i)=>{const card=`<button class="quick-card" style="--card:${item.color};--card-ink:${contrast(item.color)}" data-action="${manageQuick?'edit-quick':'quick-save'}" data-id="${esc(item.id)}" aria-label="${manageQuick?'编辑':'记录省下'} ${esc(item.name)} ${money(amountOf(item))}"><span class="quick-top">${icon(shortcutGlyph(item))}<span class="plus-mark">${manageQuick?'':'+'}</span></span><span><span class="quick-name" style="display:block">${esc(item.name)}</span><span class="quick-amount num">${money(amountOf(item))}</span>${item.beforeTax?'<span class="quick-tax" style="display:block">含 '+(item.tax/100)+'% 税</span>':''}</span></button>`;return manageQuick?`<div class="quick-manage-card">${card}<div class="quick-actions"><button data-action="move-quick" data-id="${esc(item.id)}" data-dir="-1" aria-label="向前移动 ${esc(item.name)}" ${i===0?'disabled':''}>${icon('up')}</button><button data-action="move-quick" data-id="${esc(item.id)}" data-dir="1" aria-label="向后移动 ${esc(item.name)}" ${i===q.length-1?'disabled':''}>${icon('down')}</button><button data-action="delete-quick" data-id="${esc(item.id)}" aria-label="删除 ${esc(item.name)}">${icon('trash')}</button></div></div>`:card}).join('')}${customAmountCard()}${!q.length?`<button class="quick-card" style="--card:#e9e9df;--card-ink:var(--ink)" data-action="add-quick">${icon('plus')}<span>添加你的第一个快捷项目</span></button>`:''}</div>
 <div class="quick-toolbar"><span class="hint">${icon('check')}点击即存，随时可撤销 <span class="kbd">⌘ Z</span></span><div style="display:flex;gap:17px"><button class="text-btn" data-action="add-quick">${icon('plus')}新增项目</button></div></div>
@@ -805,8 +1074,8 @@ function growthChart(){if(!records().length)return `<div class="chart-empty">${e
 function insightsView(){const s=stats(),all=savings(),total=earned(),freq=new Map();for(const t of all)freq.set(t.quickId||t.name,{name:t.name,count:(freq.get(t.quickId||t.name)?.count||0)+1});const top=[...freq.values()].sort((a,b)=>b.count-a.count)[0],largest=all.reduce((a,t)=>Math.max(a,t.amount),0),delta=s.previous?((s.month-s.previous)/s.previous*100).toFixed(1):null;return intro('THE BIGGER PICTURE.','每一个选择，<em>都有回响。</em>',`<p class="intro-note">只记录真实积累。<br>让进步，有迹可循。</p>`)+`<div class="summary-grid">${[['TOTAL SAVED / 累计储蓄',money(total)],['AVAILABLE / 可用余额',money(balance())],['THIS MONTH / 本月储蓄',money(s.month)],['MONTHLY CHANGE / 较上月',delta===null?(s.month?'首次积累':'—'):(Number(delta)>0?'+':'')+delta+'%']].map(([label,value])=>`<div class="summary-cell"><span class="label">${label}</span><strong class="num">${value}</strong></div>`).join('')}</div><div class="insights-grid"><section class="chart-card"><div class="chart-top"><h3>积累的节奏 <span class="label muted" style="font-size:8px;margin-left:5px">SAVINGS BY PERIOD</span></h3><div class="segments" aria-label="储蓄统计周期">${[['day','日'],['week','周'],['month','月'],['year','年']].map(([id,name])=>`<button data-action="bar-period" data-period="${id}" class="${barPeriod===id?'active':''}" aria-pressed="${barPeriod===id}">${name}</button>`).join('')}</div></div>${barChart()}</section><section class="chart-card"><div class="chart-top"><h3>省下来的生活 <span class="label muted" style="font-size:8px;margin-left:5px">BY CATEGORY</span></h3></div>${donutChart()}<p class="chart-note" style="margin-top:19px">选择类别，查看对应的每一笔记录。</p></section><section class="chart-card full"><div class="chart-top"><h3>慢慢生长的可能 <span class="label muted" style="font-size:8px;margin-left:5px">BALANCE GROWTH</span></h3><div class="segments" aria-label="余额趋势时间范围">${[['7','7 天'],['30','30 天'],['90','90 天'],['all','全部']].map(([id,name])=>`<button data-action="growth-period" data-period="${id}" class="${growthPeriod===id?'active':''}" aria-pressed="${growthPeriod===id}">${name}</button>`).join('')}</div></div>${growthChart()}<div class="detail-stats">${[['FAVORITE CHOICE / 最常省下',top?esc(top.name)+' <span class="small muted">'+top.count+' 次</span>':'—'],['BIGGEST SAVE / 最大单笔',money(largest)],['AVERAGE / 平均每笔',money(all.length?Math.round(total/all.length):0)],['SAVINGS / 储蓄记录',all.length+' <span class="small muted">笔</span>'],['SPENT / 已支出',money(-active('transactions').filter(t=>t.type==='purchase'||t.type==='expense').reduce((sum,t)=>sum+t.amount,0))],['CATEGORIES / 储蓄类别',categoryTotals().length+' <span class="small muted">类</span>']].map(([label,value])=>`<div><span class="label">${label}</span><strong class="num">${value}</strong></div>`).join('')}</div></section></div>`}
 function filteredRecords(){return records().filter(t=>(!filters.from||dayKey(t.date)>=filters.from)&&(!filters.to||dayKey(t.date)<=filters.to)&&(!filters.item||(t.quickId||t.name)===filters.item)&&(!filters.category||(filters.category==='unclassified'?!find('categories',t.categoryId):t.categoryId===filters.category)))}
 function activityView(){const rows=filteredRecords(),items=new Map();for(const t of records())items.set(t.quickId||t.name,t.name);let last='';return intro('A RECORD OF LITTLE VICTORIES.','每一笔，<em>都算数。</em>',`<button class="btn" data-action="custom-save">${icon('plus')}新增记录</button>`)+`<div class="filter-bar"><div><label for="filter-from">开始日期</label><input type="date" id="filter-from" value="${esc(filters.from)}" data-filter="from"></div><div><label for="filter-to">结束日期</label><input type="date" id="filter-to" value="${esc(filters.to)}" data-filter="to"></div><div><label for="filter-item">消费项目</label><select id="filter-item" data-filter="item"><option value="">全部项目</option>${[...items].map(([id,name])=>`<option value="${esc(id)}" ${filters.item===id?'selected':''}>${esc(name)}</option>`).join('')}</select></div><div><label for="filter-category">储蓄类别</label><select id="filter-category" data-filter="category"><option value="">全部类别</option>${active('categories').concat([{id:'unclassified',name:'未分类'}]).map(c=>`<option value="${esc(c.id)}" ${filters.category===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div><button class="btn light" data-action="clear-filters">重置筛选</button></div><p class="filter-summary">${filters.from&&filters.to&&filters.from>filters.to?'开始日期晚于结束日期，请调整筛选。':`共 ${rows.length} 笔记录 · 记录净额 ${money(rows.reduce((s,t)=>s+t.amount,0),true)}`}</p><div class="activity-full">${rows.map(t=>{const day=dayKey(t.date);const header=last!==day?`<h2 class="timeline-date">${new Date(t.date).toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric'}).toUpperCase()}</h2>`:'';last=day;return header+activityRow(t,true)}).join('')||empty(records().length?'这个范围里，还没有足迹。':'你的积累故事，正要开始。',records().length?'试试其他日期、项目或类别。':'记录一笔省下的消费，未来的你会感谢今天。','clock')}</div>`}
-function settingsView(){const p=pref();return intro('YOUR DATA. YOUR SPACE.','安心积累，<em>自在掌控。</em>')+`<div class="settings-grid">${appearanceView()}<section class="settings-card"><h3>让每一笔，都有备份。</h3><p>所有记录、快捷项目、心愿和分类都保存在当前浏览器。定期导出，一份小小的文件就能带走全部积累。</p><div class="actions"><button class="btn" data-action="export">${icon('download')}导出备份</button><button class="btn light" data-action="import">${icon('upload')}恢复备份</button></div><div class="backup-time">最近导出：${data.meta.lastExport?dateTime(data.meta.lastExport):'尚未导出'}<br>JSON 格式 · 含完整数据和版本信息 · 不包含云端登录凭证</div><div class="danger-zone"><button class="text-btn" data-action="clear-data" style="color:var(--red)">${icon('trash')}清空本机数据</button><p>请先导出备份。云端已连接时，请先退出登录；清空本机不会删除云端数据。</p></div></section><section class="settings-card"><h3>按你的习惯来。</h3><p>货币固定为 CAD。默认税率用于任意金额的自动加税，以及新建快捷项目和心愿；已保存的记录保留当时的税率。</p><form id="preferences-form"><div class="field-row"><div><label for="default-tax">默认税率（%）</label><input id="default-tax" name="defaultTax" type="number" min="0" max="100" step=".01" value="${p.defaultTax/100}" required></div><div><label for="reach-threshold">接近目标的门槛（%）</label><input id="reach-threshold" name="reachThreshold" type="number" min="1" max="99" step="1" value="${p.reachThreshold}" required></div></div><div class="savings-limit-setting">
-  <div><label for="savings-limit-input">储蓄上限（CAD）</label><p id="savings-limit-helper">按可用余额计算，留空则不限。</p></div>
+function settingsView(){const p=pref();return intro('YOUR DATA. YOUR SPACE.','安心积累，<em>自在掌控。</em>')+`<div class="settings-grid">${appearanceView()}${displaySettingsView()}<section class="settings-card"><h3>让每一笔，都有备份。</h3><p>所有记录、快捷项目、心愿和分类都保存在当前浏览器。定期导出，一份小小的文件就能带走全部积累。</p><div class="actions"><button class="btn" data-action="export">${icon('download')}导出备份</button><button class="btn light" data-action="import">${icon('upload')}恢复备份</button></div><div class="backup-time">最近导出：${data.meta.lastExport?dateTime(data.meta.lastExport):'尚未导出'}<br>JSON 格式 · 含完整数据和版本信息 · 不包含云端登录凭证</div><div class="danger-zone"><button class="text-btn" data-action="clear-data" style="color:var(--red)">${icon('trash')}清空本机数据</button><p>请先导出备份。云端已连接时，请先退出登录；清空本机不会删除云端数据。</p></div></section><section class="settings-card"><h3>按你的习惯来。</h3><p>货币固定为 CAD。默认税率用于任意金额的自动加税，以及新建快捷项目和心愿；已保存的记录保留当时的税率。</p><form id="preferences-form"><div class="field-row"><div><label for="default-tax">默认税率（%）</label><input id="default-tax" name="defaultTax" type="number" min="0" max="100" step=".01" value="${p.defaultTax/100}" required></div><div><label for="reach-threshold">接近目标的门槛（%）</label><input id="reach-threshold" name="reachThreshold" type="number" min="1" max="99" step="1" value="${p.reachThreshold}" required></div></div><div class="savings-limit-setting prefs-savings-field" id="balance-limit-setting">
+  <div><label for="savings-limit-input">余额上限（CAD）</label><p id="savings-limit-helper">用于对照可用余额。留空关闭。</p></div>
   <input id="savings-limit-input" name="savingsLimit" type="number" inputmode="decimal" min="0.01" max="999999999.99" step="0.01" placeholder="不限" aria-describedby="savings-limit-helper" value="${p.savingsLimit == null ? '' : dollars(p.savingsLimit)}">
 </div><div class="actions"><button class="btn light" type="submit">保存偏好</button></div><div class="form-error" hidden></div></form></section><section class="settings-card"><div class="section-head"><h3 style="margin:0">给生活分个类。</h3><button class="text-btn" data-action="add-category">${icon('plus')}新增分类</button></div><p style="margin-bottom:13px">类别颜色会用于统计和足迹。删除类别不会删除历史记录。</p>${active('categories').map(c=>`<div class="category-row"><i class="category-color" style="background:${c.color}"></i><span>${esc(c.name)}</span><button class="icon-btn" data-action="edit-category" data-id="${esc(c.id)}" aria-label="编辑 ${esc(c.name)}">${icon('edit')}</button><button class="icon-btn" data-action="delete-category" data-id="${esc(c.id)}" aria-label="删除 ${esc(c.name)}">${icon('trash')}</button></div>`).join('')}</section>${cloudSetupView()}<section class="settings-card full"><h3>你的储蓄，不等于一笔真实转账。</h3><p>这里记录的是主动放弃消费后留下的「虚拟储蓄」。累计储蓄仅统计储蓄流入；可用余额 = 储蓄 + 调整 − 购买 − 支出。每个心愿比较同一可用余额。你可以在足迹中添加支出或手动调整，让记录贴近实际。</p><p style="margin-top:12px">无需登录 · 无外部字体 · 无跟踪脚本 · 离线可用 · 建议定期导出备份</p></section></div>`}
 
@@ -943,7 +1212,7 @@ function recentAmounts(){const seen=new Set(),out=[];for(const t of records()){i
 function customAmountCard(){const count=recentAmounts().length;return `<button class="quick-card custom-amount-card" data-action="custom-save" aria-label="任意金额，打开金额拨轮与最近使用记录"><span class="quick-top">${icon('wallet')}<span class="plus-mark">+</span></span><span><span class="quick-name" style="display:block">任意金额</span><span class="quick-amount">由你决定 ${icon('arrow')}</span><span class="quick-tax" style="display:block">${count?count+' 个最近金额，随时再存一笔':'滑动拨轮，或直接输入'}</span></span></button>`}
 function recentAmountRows(){const items=recentAmounts();return items.map(t=>`<div class="recent-amount-row"><button type="button" class="recent-amount-load" data-action="load-amount" data-id="${esc(t.id)}" aria-label="使用最近金额 ${money(t.amount)}，${esc(t.name)}"><strong class="recent-amount-value">${money(t.amount)}</strong><span class="recent-amount-name">${esc(t.name)}${t.tax?.enabled?' · 含 '+t.tax.rate/100+'% 税':''} · ${dateLabel(t.date)}</span></button><button type="button" class="recent-amount-repeat" data-action="repeat-amount" data-id="${esc(t.id)}" aria-label="再次省下 ${money(t.amount)}，${esc(t.name)}" title="再存一笔">${icon('plus')}</button></div>`).join('')||empty('常用的金额，会留在这里。','完成一笔任意金额储蓄后，<br>点金额可编辑，点 ＋ 直接再存。','clock')}
 function amountWheel(part,label,value,max){return `<div class="amount-wheel"><div class="wheel-unit" id="wheel-label-${part}">${label}</div><div class="wheel-window" tabindex="0" role="spinbutton" aria-labelledby="wheel-label-${part}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${value}" data-amount-wheel="${part}"><div class="wheel-track"></div></div></div>`}
-function editRecord(id){stopAmountInertia();const t=find('transactions',id)||{id:uid(),type:'save',name:'',amount:0,categoryId:'other',date:new Date().toISOString(),note:''};amountEditor={id:t.id,cents:Math.abs(t.amount),negative:t.type==='adjustment'&&t.amount<0,type:t.type,valid:true,autoTax:!!t.tax?.enabled,taxRate:AmountTax.fromRecord(t).rate};const tax=AmountTax.fromRecord(t);amountEditor.cents=tax.baseAmount;const recent=recentAmounts();openModal(id?'编辑这一笔':'这次，省下多少？','A LITTLE LESS TODAY. A LITTLE MORE TOMORROW.',`<div class="entry-tabs" role="tablist" aria-label="金额输入与历史记录"><button type="button" id="entry-tab-input" role="tab" aria-selected="true" aria-controls="amount-input-panel" data-action="entry-tab" data-tab="input">输入金额</button><button type="button" id="entry-tab-recent" role="tab" aria-selected="false" aria-controls="amount-recent-panel" data-action="entry-tab" data-tab="recent">最近使用${recent.length?' · '+recent.length:''}</button></div><div class="amount-layout" data-entry-tab="input"><form id="record-form" class="amount-form" data-id="${esc(t.id)}" aria-label="记录金额"><div class="amount-workspace" id="amount-input-panel"><div id="amount-dialog-focus" tabindex="-1" style="outline:none"><input type="hidden" name="type" value="${t.type}">${t.type==='purchase'?'<div class="purchase-entry-note">购买心愿 · 调整已购买金额</div>':`<div class="amount-types" role="group" aria-label="记录类型">${[['save','省下'],['expense','支出'],['adjustment','调整']].map(([type,label])=>`<button type="button" data-action="entry-type" data-type="${type}" aria-pressed="${t.type===type}">${label}</button>`).join('')}</div>`}</div><div class="amount-hero"><div class="amount-topline"><label for="form-amount" class="amount-unit">CAD / 加元</label><label class="amount-tax-toggle" for="entry-auto-tax"><input type="checkbox" id="entry-auto-tax" name="autoTax" ${amountEditor.autoTax?'checked':''}><span>自动加税 <span class="amount-tax-rate" id="amount-tax-rate">${tax.rate/100}%</span></span></label><input type="hidden" name="taxRate" value="${tax.rate}"></div><input id="form-amount" class="amount-input" name="amount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="15" placeholder="0.00" aria-describedby="amount-input-hint amount-limit-notice" value="${tax.baseAmount?esc(dollars(amountEditor.negative?-tax.baseAmount:tax.baseAmount)):''}" required><p class="amount-input-hint" id="amount-input-hint">轻点数字直接输入，也可以滑动下面的拨轮。</p></div><div class="amount-picker" aria-label="金额拨轮">${amountWheel('whole','元',Math.floor(tax.baseAmount/100),Math.floor(MAX_CENTS/100))}<span class="wheel-separator" aria-hidden="true">.</span>${amountWheel('fraction','分',tax.baseAmount%100,99)}</div><p class="amount-dial-hint">上下滑动调金额 · 键盘方向键也可以</p><details class="amount-details"><summary>名称、分类与备注 <span class="muted">可不填 ${icon('down')}</span></summary><div class="amount-details-fields">${inputField('给这一笔起个名字 / 可选','name',t.name,'maxlength="100" placeholder="不填也可以，先把这笔省下"')}${categoryField(t.categoryId)}${noteField(t.note)}${inputField('记录时间','date',localInput(t.date),'type="datetime-local" required')}</div></details></div><p class="limit-notice amount-limit-notice" id="amount-limit-notice" role="status" hidden></p><div class="form-error" hidden></div><div class="amount-submit"><button type="button" class="amount-sign" data-action="amount-sign" ${t.type==='adjustment'?'':'hidden'} aria-label="切换调整方向">${amountEditor.negative?'扣除 −':'增加 +'}</button><button class="btn blue" type="submit" id="amount-submit-btn">${id?'保存修改':'省下这一笔'} ${icon('arrow')}</button></div></form><aside class="amount-recents" id="amount-recent-panel" aria-label="最近使用的金额"><span class="label muted">RECENTS</span><h3>最近使用</h3><p class="amount-recents-note">像最近的计时器一样，<br>常用的金额，一点就能再用。</p><p class="limit-notice" id="recent-limit-notice" role="status" hidden></p>${recentAmountRows()}</aside></div>`,{className:'amount-modal',focus:'#amount-dialog-focus'});updateAmountUI();renderAmountWheels()}
+function editRecord(id, initialType = 'save'){stopAmountInertia();const t=find('transactions',id)||{id:uid(),type:initialType,name:'',amount:0,categoryId:'other',date:new Date().toISOString(),note:''};amountEditor={id:t.id,cents:Math.abs(t.amount),negative:t.type==='adjustment'&&t.amount<0,type:t.type,valid:true,autoTax:!!t.tax?.enabled,taxRate:AmountTax.fromRecord(t).rate};const tax=AmountTax.fromRecord(t);amountEditor.cents=tax.baseAmount;const recent=recentAmounts();openModal(id?'编辑这一笔':initialType==='expense'?'这笔，支出多少？':'这次，省下多少？','A LITTLE LESS TODAY. A LITTLE MORE TOMORROW.',`<div class="entry-tabs" role="tablist" aria-label="金额输入与历史记录"><button type="button" id="entry-tab-input" role="tab" aria-selected="true" aria-controls="amount-input-panel" data-action="entry-tab" data-tab="input">输入金额</button><button type="button" id="entry-tab-recent" role="tab" aria-selected="false" aria-controls="amount-recent-panel" data-action="entry-tab" data-tab="recent">最近使用${recent.length?' · '+recent.length:''}</button></div><div class="amount-layout" data-entry-tab="input"><form id="record-form" class="amount-form" data-id="${esc(t.id)}" aria-label="记录金额"><div class="amount-workspace" id="amount-input-panel"><div id="amount-dialog-focus" tabindex="-1" style="outline:none"><input type="hidden" name="type" value="${t.type}">${t.type==='purchase'?'<div class="purchase-entry-note">购买心愿 · 调整已购买金额</div>':`<div class="amount-types" role="group" aria-label="记录类型">${[['save','省下'],['expense','支出'],['adjustment','调整']].map(([type,label])=>`<button type="button" data-action="entry-type" data-type="${type}" aria-pressed="${t.type===type}">${label}</button>`).join('')}</div>`}</div><div class="amount-hero"><div class="amount-topline"><label for="form-amount" class="amount-unit">CAD / 加元</label><label class="amount-tax-toggle" for="entry-auto-tax"><input type="checkbox" id="entry-auto-tax" name="autoTax" ${amountEditor.autoTax?'checked':''}><span>自动加税 <span class="amount-tax-rate" id="amount-tax-rate">${tax.rate/100}%</span></span></label><input type="hidden" name="taxRate" value="${tax.rate}"></div><input id="form-amount" class="amount-input" name="amount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="15" placeholder="0.00" aria-describedby="amount-input-hint amount-limit-notice" value="${tax.baseAmount?esc(dollars(amountEditor.negative?-tax.baseAmount:tax.baseAmount)):''}" required><p class="amount-input-hint" id="amount-input-hint">轻点数字直接输入，也可以滑动下面的拨轮。</p></div><div class="amount-picker" aria-label="金额拨轮">${amountWheel('whole','元',Math.floor(tax.baseAmount/100),Math.floor(MAX_CENTS/100))}<span class="wheel-separator" aria-hidden="true">.</span>${amountWheel('fraction','分',tax.baseAmount%100,99)}</div><p class="amount-dial-hint">上下滑动调金额 · 键盘方向键也可以</p><details class="amount-details"><summary>名称、分类与备注 <span class="muted">可不填 ${icon('down')}</span></summary><div class="amount-details-fields">${inputField('给这一笔起个名字 / 可选','name',t.name,'maxlength="100" placeholder="不填也可以，先把这笔省下"')}${categoryField(t.categoryId)}${noteField(t.note)}${inputField('记录时间','date',localInput(t.date),'type="datetime-local" required')}</div></details></div><p class="limit-notice amount-limit-notice" id="amount-limit-notice" role="status" hidden></p><div class="form-error" hidden></div><div class="amount-submit"><button type="button" class="amount-sign" data-action="amount-sign" ${t.type==='adjustment'?'':'hidden'} aria-label="切换调整方向">${amountEditor.negative?'扣除 −':'增加 +'}</button><button class="btn blue" type="submit" id="amount-submit-btn">${id?'保存修改':'省下这一笔'} ${icon('arrow')}</button></div></form><aside class="amount-recents" id="amount-recent-panel" aria-label="最近使用的金额"><span class="label muted">RECENTS</span><h3>最近使用</h3><p class="amount-recents-note">像最近的计时器一样，<br>常用的金额，一点就能再用。</p>${recentAmountRows()}</aside></div>`,{className:'amount-modal',focus:'#amount-dialog-focus'});updateAmountUI();renderAmountWheels()}
 function currentEntryValue(raw,type=amountEditor?.type){const text=String(raw).trim();if(!text)return {cents:0,negative:false,valid:true};try{const value=cents(text.endsWith('.')?text+'0':text,type==='adjustment');return {cents:Math.abs(value),negative:value<0,valid:true}}catch{return {cents:0,negative:false,valid:false}}}
 function updateAmountFromInput(){if(!amountEditor)return;stopAmountInertia();const input=$('#form-amount');if(!input)return;const parsed=currentEntryValue(input.value);Object.assign(amountEditor,parsed);input.setCustomValidity(parsed.valid?'':'请输入有效金额，最多两位小数。');updateAmountUI();renderAmountWheels()}
 function signedAmount(type, total, negative) {
@@ -955,12 +1224,12 @@ function updateAmountUI(){if(!amountEditor)return;const form=$('#record-form');i
 const noticeField = $('#amount-limit-notice');
 noticeField.textContent = notice;
 noticeField.hidden = !notice;
-button.disabled=!state.valid||state.cents===0||!!error||!!notice;const label=isEdit?'保存修改':state.type==='save'?'省下':state.type==='expense'?'记录支出':'调整余额';button.innerHTML=label+(state.cents&&!error?' '+money(total):'这一笔')+' '+icon('arrow');const input=$('#form-amount');input.classList.toggle('amount-long',input.value.replace(/[^0-9]/g,'').length>7);const sign=$('.amount-sign',form);sign.hidden=state.type!=='adjustment';sign.textContent=state.negative?'扣除 −':'增加 +';sign.setAttribute('aria-label',state.negative?'当前为扣除，切换为增加':'当前为增加，切换为扣除');$('#entry-auto-tax').checked=!!state.autoTax;$('#amount-tax-rate').textContent=(state.taxRate??AmountTax.currentRate())/100+'%';$('[name=taxRate]',form).value=state.taxRate??AmountTax.currentRate();const hint=$('#amount-input-hint');hint.textContent=error||state.autoTax?error||'税前 '+money(state.cents)+' + 税 '+money(total-state.cents)+' · 含税 '+money(total):state.type==='adjustment'?(state.negative?'这笔将从可用余额中扣除。':'这笔将增加可用余额。'):state.type==='expense'||state.type==='purchase'?'这笔将从可用余额中扣除。':'轻点数字直接输入，也可以滑动下面的拨轮。'}
+button.disabled=!state.valid||state.cents===0||!!error;const label=isEdit?'保存修改':state.type==='save'?(route==='home'?'存入':'省下'):state.type==='expense'?'记录支出':'调整余额';button.innerHTML=label+(state.cents&&!error?' '+money(total):'这一笔')+' '+icon('arrow');const input=$('#form-amount');input.classList.toggle('amount-long',input.value.replace(/[^0-9]/g,'').length>7);const sign=$('.amount-sign',form);sign.hidden=state.type!=='adjustment';sign.textContent=state.negative?'扣除 −':'增加 +';sign.setAttribute('aria-label',state.negative?'当前为扣除，切换为增加':'当前为增加，切换为扣除');$('#entry-auto-tax').checked=!!state.autoTax;$('#amount-tax-rate').textContent=(state.taxRate??AmountTax.currentRate())/100+'%';$('[name=taxRate]',form).value=state.taxRate??AmountTax.currentRate();const hint=$('#amount-input-hint');hint.textContent=error||state.autoTax?error||'税前 '+money(state.cents)+' + 税 '+money(total-state.cents)+' · 含税 '+money(total):state.type==='adjustment'?(state.negative?'这笔将从可用余额中扣除。':'这笔将增加可用余额。'):state.type==='expense'||state.type==='purchase'?'这笔将从可用余额中扣除。':'轻点数字直接输入，也可以滑动下面的拨轮。'}
 function setEntryAmount(value,negative=amountEditor?.negative){if(!amountEditor)return;amountEditor.cents=Math.max(0,Math.min(MAX_CENTS,Math.round(value)));amountEditor.negative=amountEditor.type==='adjustment'&&!!negative;amountEditor.valid=true;const input=$('#form-amount');if(input){input.value=(amountEditor.negative?'-':'')+dollars(amountEditor.cents);input.setCustomValidity('')}updateAmountUI()}
 function setEntryType(type){if(!amountEditor||!['save','expense','adjustment'].includes(type))return;stopAmountInertia();amountEditor.type=type;$('#record-form input[name=type]').value=type;$$('[data-action="entry-type"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type===type)));setEntryAmount(amountEditor.cents,type==='adjustment'&&amountEditor.negative);renderAmountWheels()}
 function selectEntryTab(tab){const layout=$('.amount-layout');if(!layout||!['input','recent'].includes(tab))return;layout.dataset.entryTab=tab;$$('[data-action="entry-tab"]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)))}
 function loadRecentAmount(id){const t=find('transactions',id);if(!t||t.type!=='save'||t.quickId||!amountEditor)return;stopAmountInertia();setEntryType('save');const tax=AmountTax.fromRecord(t);amountEditor.autoTax=tax.enabled;amountEditor.taxRate=tax.rate;setEntryAmount(tax.baseAmount,false);const form=$('#record-form');$('[name=name]',form).value=t.name;$('[name=categoryId]',form).value=t.categoryId||'';$('[name=note]',form).value=t.note||'';selectEntryTab('input');renderAmountWheels()}
-function repeatRecentAmount(id){const t=find('transactions',id);if(!t||t.type!=='save'||t.quickId)return;const notice=balanceLimitNotice(t.amount);if(notice){const target=$('#recent-limit-notice');target.textContent=notice;target.hidden=false;return}closeModal();put('transactions',{id:uid(),type:'save',source:'custom',name:t.name,amount:t.amount,categoryId:t.categoryId||'',date:new Date().toISOString(),note:t.note||'',...(t.tax?{tax:clone(t.tax)}:{})},'再次省下 '+money(t.amount)+' · '+t.name,{celebrate:t.amount});animateSave(t.amount)}
+function repeatRecentAmount(id){const t=find('transactions',id);if(!t||t.type!=='save'||t.quickId)return;closeModal();put('transactions',{id:uid(),type:'save',source:'custom',name:t.name,amount:t.amount,categoryId:t.categoryId||'',date:new Date().toISOString(),note:t.note||'',...(t.tax?{tax:clone(t.tax)}:{})},'再次省下 '+money(t.amount)+' · '+t.name,{celebrate:t.amount});animateSave(t.amount)}
 function wheelValue(part){return part==='whole'?Math.floor(amountEditor.cents/100):amountEditor.cents%100}
 function normalizeWheel(part,value){return part==='whole'?Math.max(0,Math.min(Math.floor(MAX_CENTS/100),Math.round(value))):((Math.round(value)%100)+100)%100}
 function setWheelValue(part,value){if(!amountEditor)return;const normalized=normalizeWheel(part,value),whole=Math.floor(amountEditor.cents/100),fraction=amountEditor.cents%100;setEntryAmount(part==='whole'?normalized*100+fraction:whole*100+normalized);renderAmountWheels()}
@@ -984,7 +1253,7 @@ function checkTotal(n){if(n<=0||n>MAX_CENTS||!Number.isSafeInteger(n))throw Erro
 async function compressImage(file){if(!file||!file.size)return '';if(!['image/png','image/jpeg','image/webp'].includes(file.type))throw Error('请选择 PNG、JPEG 或 WebP 图片。');if(file.size>10*1024*1024)throw Error('图片过大，请选择小于 10 MB 的文件。');const url=URL.createObjectURL(file);try{const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error('无法读取这张图片。'));img.src=url});const canvas=document.createElement('canvas'),scale=Math.min(1,480/Math.max(img.naturalWidth,img.naturalHeight));canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));const ctx=canvas.getContext('2d');ctx.fillStyle='#fffef9';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);return canvas.toDataURL('image/jpeg',.8)}finally{URL.revokeObjectURL(url)}}
 document.addEventListener('submit',async e=>{e.preventDefault();const form=e.target;if(!form.reportValidity())return;const f=new FormData(form),id=form.dataset.id;const submit=$('button[type=submit]',form);if(submit)submit.disabled=true;try{switch(form.id){case 'quick-form':{const old=find('quick',id),base=checkTotal(cents(f.get('amount'))),tax=basis(f.get('tax')),beforeTax=f.get('beforeTax')==='true',glyph=f.get('glyph');if(!isLegacyGlyph(glyph)&&!isTablerGlyph(glyph))throw Error('请选择有效的卡片图标。');checkTotal(beforeTax?taxed(base,tax):base);const q={...(old||{}),id,name:requiredName(f.get('name')),amount:base,tax,beforeTax,categoryId:f.get('categoryId'),color:f.get('color'),glyph:isTablerGlyph(glyph)?'spark':glyph,iconId:isTablerGlyph(glyph)?glyph:undefined,order:old?.order??Math.max(-1,...orderedQuick().map(q=>q.order))+1};closeModal();put('quick',q,'快捷项目已保存。');break}
 case 'goal-form':{const old=find('goals',id),price=checkTotal(cents(f.get('price'))),tax=basis(f.get('tax')),shipping=cents(f.get('shipping'));checkTotal(taxed(price,tax)+shipping);const image=f.get('image').size?await compressImage(f.get('image')):f.get('removeImage')?'':old?.image||'';const g={...(old||{}),id,name:requiredName(f.get('name')),price,tax,shipping,category:String(f.get('category')).trim(),note:String(f.get('note')).trim(),image};const changes=[{key:'goals',value:g}];if(f.get('primary'))changes.push({key:'preferences',value:{...pref(),primaryGoal:id}});else if(pref().primaryGoal===id)changes.push({key:'preferences',value:{...pref(),primaryGoal:null}});closeModal();change(changes,'心愿已保存。');break}
-case 'record-form':{const old=find('transactions',id),type=f.get('type'),raw=cents(String(f.get('amount')).trim().replace(/\.$/,'.0'),type==='adjustment');if(!raw)throw Error('金额不能为零。');if(type!=='adjustment')checkTotal(raw);const rate=f.get('taxRate')===null?AmountTax.currentRate():Number(f.get('taxRate')),tax=AmountTax.snapshot(Math.abs(raw),rate,f.get('autoTax')==='on'),total=AmountTax.total(tax.baseAmount,tax.rate,tax.enabled),amount=signedAmount(type,total,raw<0);const notice=balanceLimitNotice(amount,old?.amount??0);if(notice)throw Error(notice);const date=new Date(f.get('date'));if(!Number.isFinite(date.getTime()))throw Error('请选择有效时间。');if(date.getTime()>Date.now()+60000)throw Error('记录时间不能在未来。');const t={...(old||{}),id,type,amount,tax,date:date.toISOString(),name:String(f.get('name')||'').trim()||(type==='save'?'任意储蓄':type==='expense'?'日常支出':type==='purchase'?'购买心愿':'余额调整'),categoryId:f.get('categoryId'),note:String(f.get('note')).trim(),...(!old?{source:'custom'}:{})};if(old?.quickId&&old.name!==t.name)delete t.quickId;closeModal();put('transactions',t,old?'记录已更新。':`已记录 ${money(amount,true)}`,{celebrate:type==='save'&&!old?amount:0});if(type==='save'&&!old)animateSave(amount);break}
+case 'record-form':{const old=find('transactions',id),type=f.get('type'),raw=cents(String(f.get('amount')).trim().replace(/\.$/,'.0'),type==='adjustment');if(!raw)throw Error('金额不能为零。');if(type!=='adjustment')checkTotal(raw);const rate=f.get('taxRate')===null?AmountTax.currentRate():Number(f.get('taxRate')),tax=AmountTax.snapshot(Math.abs(raw),rate,f.get('autoTax')==='on'),total=AmountTax.total(tax.baseAmount,tax.rate,tax.enabled),amount=signedAmount(type,total,raw<0);const date=new Date(f.get('date'));if(!Number.isFinite(date.getTime()))throw Error('请选择有效时间。');if(date.getTime()>Date.now()+60000)throw Error('记录时间不能在未来。');const t={...(old||{}),id,type,amount,tax,date:date.toISOString(),name:String(f.get('name')||'').trim()||(type==='save'?'任意储蓄':type==='expense'?'日常支出':type==='purchase'?'购买心愿':'余额调整'),categoryId:f.get('categoryId'),note:String(f.get('note')).trim(),...(!old?{source:'custom'}:{})};if(old?.quickId&&old.name!==t.name)delete t.quickId;closeModal();put('transactions',t,old?'记录已更新。':`已记录 ${money(amount,true)}`,{celebrate:type==='save'&&!old?amount:0});if(type==='save'&&!old)animateSave(amount);break}
 case 'category-form':{const c={...(find('categories',id)||{}),id,name:requiredName(f.get('name')),color:f.get('color')};closeModal();put('categories',c,'分类已保存。');break}
 case 'preferences-form':{const defaultTax=basis(f.get('defaultTax')),reachThreshold=Number(f.get('reachThreshold'));if(!Number.isInteger(reachThreshold)||reachThreshold<1||reachThreshold>99)throw Error('门槛应为 1–99 之间的整数。');const limitInput=String(f.get('savingsLimit')??'').trim(),savingsLimit=limitInput?checkTotal(cents(limitInput)):null;put('preferences',{...pref(),defaultTax,reachThreshold,savingsLimit},'偏好已保存。');break}
 case 'cloud-config-form':{const u=new URL(f.get('url'));if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash||u.pathname!=='/')throw Error('请填写完整的 HTTPS 项目域名，不含路径。');const key=String(f.get('key')).trim();validatePublicKey(key);const changed=cloud.url!==u.origin||cloud.key!==key;if(changed){cloudGeneration++;disposeAuthClient()}cloud={...cloud,url:u.origin,key,...(changed?{session:null,lastSync:null,otpSentAt:null,authEmailMode:null}:{})};cloudDraft={};saveCloud();render();toast('连接信息已保存。接下来用邮箱连接。',false);$('#cloud-email')?.focus();restoreCloudAuth();break}
@@ -992,10 +1261,18 @@ case 'cloud-email-form':{if(location.protocol==='file:')throw Error('请在 http
 case 'cloud-verify-form':{if(!cloud.email)throw Error('请先填写邮箱并发送登录邮件。');const generation=cloudGeneration,client=getSupabaseClient();const {data:result,error}=await client.auth.verifyOtp({email:cloud.email,token:String(f.get('token')).trim(),type:'email'});if(error)throw error;if(generation!==cloudGeneration)throw Error('连接信息已更改，请重新登录。');if(!result?.session)throw Error('登录响应无效，请重试。');acceptAuthSession(result.session);cloudDraft={};authError='';render();toast('邮箱验证成功，正在同步。',false);queueSync();break}
 }}catch(error){formError(form,form.id.startsWith('cloud-')?cloudErrorMessage(error):error.message)}finally{if(submit?.isConnected)submit.disabled=false;updateOtpCountdown()}});
 document.addEventListener('input',e=>{if(e.target.id==='glyph-search')filterGlyphPicker(e.target.closest('.glyph-picker'));if(e.target.type==='color'&&e.target.closest('#quick-form'))updateGlyphPreview(e.target.form,e.target.value);if(e.target.id==='form-amount'&&e.target.closest('.amount-form'))updateAmountFromInput();if(e.target.closest('#cloud-config-form,#cloud-email-form,#cloud-verify-form')&&e.target.name)cloudDraft[e.target.name]=e.target.value;if(e.target.closest('#quick-form,#goal-form'))updateCalc();if(e.target.type==='color'){$$('.color-choice',e.target.closest('.field')).forEach(b=>{b.classList.toggle('selected',b.dataset.color===e.target.value);b.setAttribute('aria-pressed',b.dataset.color===e.target.value)})}});
-document.addEventListener('change',e=>{if(e.target.id==='glyph-group')filterGlyphPicker(e.target.closest('.glyph-picker'));if(e.target.id==='pure-black-toggle')setPureBlack(e.target.checked);if(e.target.id==='entry-auto-tax'&&amountEditor){stopAmountInertia();amountEditor.autoTax=e.target.checked;updateAmountUI()}if(e.target.dataset.filter){filters[e.target.dataset.filter]=e.target.value;render()}if(e.target.closest('#quick-form,#goal-form'))updateCalc()});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b||b.disabled)return;const a=b.dataset.action,id=b.dataset.id;switch(a){case 'entry-type':setEntryType(b.dataset.type);break;case 'entry-tab':selectEntryTab(b.dataset.tab);break;case 'amount-sign':if(amountEditor){setEntryAmount(amountEditor.cents,!amountEditor.negative);renderAmountWheels()}break;case 'load-amount':loadRecentAmount(id);break;case 'repeat-amount':repeatRecentAmount(id);break;case 'toggle-theme':setTheme(isDark()?'light':'dark');break;case 'set-theme':setTheme(b.dataset.theme);break;case 'copy-setup-sql':copySetup('sql');break;case 'copy-email-template':copySetup('email');break;case 'download-setup-sql':downloadSetupSQL();break;case 'route':navigate(b.dataset.route);break;case 'quick-save':quickSave(id);break;case 'manage-quick':manageQuick=!manageQuick;render();break;case 'add-quick':editQuick();break;case 'edit-quick':editQuick(id);break;case 'delete-quick':{const q=find('quick',id);put('quick',{...q,deleted:true},'快捷项目已移除，历史记录保留。');break}case 'move-quick':{const q=orderedQuick(),i=q.findIndex(x=>x.id===id),j=i+Number(b.dataset.dir);if(j>=0&&j<q.length){[q[i],q[j]]=[q[j],q[i]];change(q.map((item,order)=>({key:'quick',value:{...item,order}})),'排列顺序已保存。')}break}case 'custom-save':editRecord();break;case 'edit-record':editRecord(id);break;case 'delete-record':{const t=find('transactions',id);put('transactions',{...t,deleted:true},'记录已删除，余额已重新计算。');break}case 'add-goal':editGoal();break;case 'edit-goal':editGoal(id);break;case 'delete-goal':{const g=find('goals',id);confirmAction('移除这个心愿？',`「${esc(g.name)}」将从清单移除，相关购买流水仍会保留。`,()=>put('goals',{...g,deleted:true},'心愿已移除。'),'移除心愿',true);break}case 'primary-goal':put('preferences',{...pref(),primaryGoal:id},'主要心愿已切换。');break;case 'purchase-goal':{const g=find('goals',id),cost=goalCost(g);if(purchased(g))return toast('这个心愿已经记录购买。',false);confirmAction('把心愿，带进生活。',`购买「${esc(g.name)}」将扣除 <strong>${money(cost)}</strong>，之后可用余额为 <strong>${money(balance()-cost)}</strong>。${balance()<cost?'<br><span style="color:var(--red)">当前余额不足，记录后余额会变为负数。</span>':''}`,()=>{if(purchased(g))return;put('transactions',{id:uid(),type:'purchase',name:g.name,amount:-cost,date:new Date().toISOString(),categoryId:'',goalId:g.id,note:'购买心愿 · 含税及运费'},'心愿已实现，购买支出已记录。');milestone('你做到了。让美好发生：'+g.name+' ✦')},'确认购买');break}case 'add-category':editCategory();break;case 'edit-category':editCategory(id);break;case 'delete-category':{const c=find('categories',id);confirmAction('删除这个分类？',`「${esc(c.name)}」对应的历史记录会归入未分类，金额保持不变。`,()=>put('categories',{...c,deleted:true},'分类已删除。'),'删除分类',true);break}case 'bar-period':barPeriod=b.dataset.period;render();break;case 'growth-period':growthPeriod=b.dataset.period;render();break;case 'bar-info':$('#bar-tooltip').textContent=b.dataset.info;break;case 'growth-info':$('#growth-tooltip').textContent=b.dataset.info;break;case 'category-activity':filters={from:'',to:'',item:'',category:id};navigate('activity');break;case 'clear-filters':filters={from:'',to:'',item:'',category:''};render();break;case 'close-modal':closeModal();break;case 'pick-glyph':chooseGlyph(b);break;case 'color':{const field=b.closest('.field');$('input[type=color]',field).value=b.dataset.color;if(b.closest('#quick-form'))updateGlyphPreview(b.closest('#quick-form'),b.dataset.color);$$('.color-choice',field).forEach(el=>{el.classList.toggle('selected',el===b);el.setAttribute('aria-pressed',el===b)});break}case 'undo':undo();break;case 'export':exportBackup();break;case 'import':$('#import-file').value='';$('#import-file').click();break;case 'import-merge':importBackup('merge');break;case 'import-replace':confirmAction('用备份替换本机数据？','当前本机数据将被替换。请先导出当前备份；替换后不能一键撤销。',()=>importBackup('replace'),'确认替换',true);break;case 'clear-data':if(cloud.session)return toast('请先退出云端账户，再清空本机数据。',false);confirmAction('清空本机的全部积累？','这会移除全部记录、心愿和自定义项目，并恢复默认设置。请先导出备份。此操作无法撤销。',()=>{data=defaults();storageReadBlocked=false;undoStack=[];filters={from:'',to:'',item:'',category:''};persist();render();toast('本机已恢复初始状态。',false)},'清空全部数据',true);break;case 'sync':syncNow();break;case 'signout':signOut();break}});
-function navigate(next){if(route===next)render();else location.hash=next;window.scrollTo(0,0)}
-window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+document.addEventListener('change',e=>{if(e.target.matches('[data-display-pref]')){setDisplayPreference(e.target);return}if(e.target.id==='glyph-group')filterGlyphPicker(e.target.closest('.glyph-picker'));if(e.target.id==='pure-black-toggle')setPureBlack(e.target.checked);if(e.target.id==='entry-auto-tax'&&amountEditor){stopAmountInertia();amountEditor.autoTax=e.target.checked;updateAmountUI()}if(e.target.dataset.filter){filters[e.target.dataset.filter]=e.target.value;render()}if(e.target.closest('#quick-form,#goal-form'))updateCalc()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b||b.disabled)return;const a=b.dataset.action,id=b.dataset.id;switch(a){case 'entry-type':setEntryType(b.dataset.type);break;case 'entry-tab':selectEntryTab(b.dataset.tab);break;case 'amount-sign':if(amountEditor){setEntryAmount(amountEditor.cents,!amountEditor.negative);renderAmountWheels()}break;case 'load-amount':loadRecentAmount(id);break;case 'repeat-amount':repeatRecentAmount(id);break;case 'toggle-theme':setTheme(isDark()?'light':'dark');break;case 'set-theme':setTheme(b.dataset.theme);break;case 'copy-setup-sql':copySetup('sql');break;case 'copy-email-template':copySetup('email');break;case 'download-setup-sql':downloadSetupSQL();break;case 'route':navigate(b.dataset.route);break;case 'quick-save':quickSave(id);break;case 'manage-quick':manageQuick=!manageQuick;render();break;case 'add-quick':editQuick();break;case 'edit-quick':editQuick(id);break;case 'delete-quick':{const q=find('quick',id);put('quick',{...q,deleted:true},'快捷项目已移除，历史记录保留。');break}case 'move-quick':{const q=orderedQuick(),i=q.findIndex(x=>x.id===id),j=i+Number(b.dataset.dir);if(j>=0&&j<q.length){[q[i],q[j]]=[q[j],q[i]];change(q.map((item,order)=>({key:'quick',value:{...item,order}})),'排列顺序已保存。')}break}case 'custom-save':editRecord();break;case 'home-entry':editRecord(null,b.dataset.type==='expense'?'expense':'save');break;case 'edit-record':editRecord(id);break;case 'delete-record':{const t=find('transactions',id);put('transactions',{...t,deleted:true},'记录已删除，余额已重新计算。');break}case 'add-goal':editGoal();break;case 'edit-goal':editGoal(id);break;case 'delete-goal':{const g=find('goals',id);confirmAction('移除这个心愿？',`「${esc(g.name)}」将从清单移除，相关购买流水仍会保留。`,()=>put('goals',{...g,deleted:true},'心愿已移除。'),'移除心愿',true);break}case 'primary-goal':put('preferences',{...pref(),primaryGoal:id},'主要心愿已切换。');break;case 'purchase-goal':{const g=find('goals',id),cost=goalCost(g);if(purchased(g))return toast('这个心愿已经记录购买。',false);confirmAction('把心愿，带进生活。',`购买「${esc(g.name)}」将扣除 <strong>${money(cost)}</strong>，之后可用余额为 <strong>${money(balance()-cost)}</strong>。${balance()<cost?'<br><span style="color:var(--red)">当前余额不足，记录后余额会变为负数。</span>':''}`,()=>{if(purchased(g))return;put('transactions',{id:uid(),type:'purchase',name:g.name,amount:-cost,date:new Date().toISOString(),categoryId:'',goalId:g.id,note:'购买心愿 · 含税及运费'},'心愿已实现，购买支出已记录。');milestone('你做到了。让美好发生：'+g.name+' ✦')},'确认购买');break}case 'add-category':editCategory();break;case 'edit-category':editCategory(id);break;case 'delete-category':{const c=find('categories',id);confirmAction('删除这个分类？',`「${esc(c.name)}」对应的历史记录会归入未分类，金额保持不变。`,()=>put('categories',{...c,deleted:true},'分类已删除。'),'删除分类',true);break}case 'bar-period':barPeriod=b.dataset.period;render();break;case 'growth-period':growthPeriod=b.dataset.period;render();break;case 'bar-info':$('#bar-tooltip').textContent=b.dataset.info;break;case 'growth-info':$('#growth-tooltip').textContent=b.dataset.info;break;case 'category-activity':filters={from:'',to:'',item:'',category:id};navigate('activity');break;case 'clear-filters':filters={from:'',to:'',item:'',category:''};render();break;case 'close-modal':closeModal();break;case 'pick-glyph':chooseGlyph(b);break;case 'color':{const field=b.closest('.field');$('input[type=color]',field).value=b.dataset.color;if(b.closest('#quick-form'))updateGlyphPreview(b.closest('#quick-form'),b.dataset.color);$$('.color-choice',field).forEach(el=>{el.classList.toggle('selected',el===b);el.setAttribute('aria-pressed',el===b)});break}case 'undo':undo();break;case 'export':exportBackup();break;case 'import':$('#import-file').value='';$('#import-file').click();break;case 'import-merge':importBackup('merge');break;case 'import-replace':confirmAction('用备份替换本机数据？','当前本机数据将被替换。请先导出当前备份；替换后不能一键撤销。',()=>importBackup('replace'),'确认替换',true);break;case 'clear-data':if(cloud.session)return toast('请先退出云端账户，再清空本机数据。',false);confirmAction('清空本机的全部积累？','这会移除全部记录、心愿和自定义项目，并恢复默认设置。请先导出备份。此操作无法撤销。',()=>{data=defaults();storageReadBlocked=false;undoStack=[];filters={from:'',to:'',item:'',category:''};persist();render();toast('本机已恢复初始状态。',false)},'清空全部数据',true);break;case 'sync':syncNow();break;case 'signout':signOut();break}});
+function scrollToRoute() {
+  const target = {'#settings-display':'#display-settings','#settings-limit':'#balance-limit-setting'}[location.hash];
+  if (target && $(target)) $(target).scrollIntoView({block:'start'});
+  else window.scrollTo(0,0);
+}
+function navigate(next) {
+  if (location.hash !== '#' + next) location.hash = next;
+  else { render(); scrollToRoute(); }
+}
+window.addEventListener('hashchange', () => { render(); scrollToRoute(); });
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&!e.shiftKey&&!$('#modal').open&&!e.target.matches('input,textarea,[contenteditable]')){e.preventDefault();undo()}if((e.key==='Enter'||e.key===' ')&&e.target.matches('g[data-action="growth-info"]')){e.preventDefault();$('#growth-tooltip').textContent=e.target.dataset.info}});
 document.addEventListener('mouseover',e=>{const b=e.target.closest('[data-action="bar-info"],[data-action="growth-info"]');if(b){const target=$(b.dataset.action==='bar-info'?'#bar-tooltip':'#growth-tooltip');if(target)target.textContent=b.dataset.info}});
 document.addEventListener('focusin',e=>{const b=e.target.closest('[data-action="bar-info"],[data-action="growth-info"]');if(b){const target=$(b.dataset.action==='bar-info'?'#bar-tooltip':'#growth-tooltip');if(target)target.textContent=b.dataset.info}});
@@ -1040,7 +1317,7 @@ window.addEventListener('online',()=>{if(cloud.url&&cloud.key)restoreCloudAuth()
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();if(cloud.url&&cloud.key)restoreCloudAuth()}});
 // Another tab can save between gestures: merge its revisions, never overwrite blindly.
 window.addEventListener('storage',e=>{if(e.key===PURE_BLACK_STORE){pureBlack=e.newValue==='true';applyTheme();render()}if(e.key===THEME_STORE&&['light','dark','system'].includes(e.newValue)){themeChoice=e.newValue;applyTheme();render()}if(e.key===STORE&&e.newValue){try{const remote=validateBackup(JSON.parse(e.newValue));if(!storageReadBlocked&&mergeEntities(data,remote)){persist();render()}}catch(error){toast('另一个页面的数据未能合并：'+error.message,false)}}});
-render();if(!storageReadBlocked)persist();if(cloud.url&&cloud.key||authReturn)setTimeout(()=>restoreCloudAuth(),0);
+render();if(['#settings-display','#settings-limit'].includes(location.hash))scrollToRoute();if(!storageReadBlocked)persist();if(cloud.url&&cloud.key||authReturn)setTimeout(()=>restoreCloudAuth(),0);
 // Refresh local calendar totals across midnight, without reloading or data changes.
 setInterval(()=>{if(cloud.url&&cloud.key&&!document.hidden&&navigator.onLine&&!syncing&&!authRestoring){if(authError||authReturn||!cloud.session)restoreCloudAuth();else syncNow(true)}},60000);
 let renderedDay=dayKey(new Date());setInterval(()=>{const day=dayKey(new Date());if(day!==renderedDay){renderedDay=day;render()}},30000);
